@@ -1,0 +1,24 @@
+server:
+  port: 9102
+
+spring:
+  application:
+    name: dispatch-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:dispatch_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  sql:
+    init:
+      mode: ${SQL_INIT_MODE:always}
+
+app:
+  dispatch:
+    max-radius-km: 50.0
+    report-service-url: ${REPORT_SERVICE_URL:http://localhost:9101}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,69 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: siaga-postgres
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres-init/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  report-service:
+    build:
+      context: ./report-service
+    container_name: siaga-report-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: report_db
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      DISPATCH_SERVICE_URL: http://dispatch-service:9102
+    ports:
+      - "9101:9101"
+
+  dispatch-service:
+    build:
+      context: ./dispatch-service
+    container_name: siaga-dispatch-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+      report-service:
+        condition: service_started
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: dispatch_db
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      REPORT_SERVICE_URL: http://report-service:9101
+    ports:
+      - "9102:9102"
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+    container_name: siaga-api-gateway
+    depends_on:
+      - report-service
+      - dispatch-service
+    environment:
+      REPORT_SERVICE_URL: http://report-service:9101
+      DISPATCH_SERVICE_URL: http://dispatch-service:9102
+    ports:
+      - "9100:9100"
+
+volumes:
+  postgres_data:

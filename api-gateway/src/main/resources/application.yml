@@ -1,0 +1,19 @@
+server:
+  port: 9100
+
+spring:
+  application:
+    name: api-gateway
+
+app:
+  gateway:
+    report-service-url: ${REPORT_SERVICE_URL:http://localhost:9101}
+    dispatch-service-url: ${DISPATCH_SERVICE_URL:http://localhost:9102}
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: report-service
+        url: /v3/api-docs/report-service
+      - name: dispatch-service
+        url: /v3/api-docs/dispatch-service

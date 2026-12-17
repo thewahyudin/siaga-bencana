@@ -1,0 +1,27 @@
+CREATE TABLE IF NOT EXISTS disaster_types (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(100) UNIQUE NOT NULL,
+    description VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS informants (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    phone_number VARCHAR(50) UNIQUE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS disaster_reports (
+    id BIGSERIAL PRIMARY KEY,
+    disaster_type_id BIGINT NOT NULL REFERENCES disaster_types(id),
+    informant_id BIGINT NOT NULL REFERENCES informants(id),
+    severity VARCHAR(30) NOT NULL,
+    latitude DOUBLE PRECISION NOT NULL,
+    longitude DOUBLE PRECISION NOT NULL,
+    address VARCHAR(255) NOT NULL,
+    description TEXT,
+    status VARCHAR(30) NOT NULL DEFAULT 'SUBMITTED',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    resolved_at TIMESTAMP
+);
