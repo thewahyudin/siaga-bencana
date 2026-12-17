@@ -12,7 +12,7 @@ Proyek ini terdiri dari tiga service utama:
 | `report-service` | `9101` | Mengelola laporan bencana, pembaruan status laporan, dan analisis tingkat keparahan (`report_db`). |
 | `dispatch-service` | `9102` | Mengelola data tim penyelamat, penugasan (*assignment*), *auto-dispatch*, dan rating (`dispatch_db`). |
 
-## Teknologi yang Digunakan
+## Tech Stack
 
 - **Java 21**
 - **Spring Boot 3.5.6** (Spring Web, Spring JDBC, Validation)
@@ -21,7 +21,7 @@ Proyek ini terdiri dari tiga service utama:
 - **Docker & Docker Compose**
 - **Maven**
 
-## Cara Menjalankan
+## Cara Menjalankan Service
 
 ### 1. Menggunakan Docker Compose
 
